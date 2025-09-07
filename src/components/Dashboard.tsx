@@ -65,7 +65,6 @@ export function Dashboard(props: DashboardProps) {
             }
           `}
         </style>
-        <div class="stats-grid" style="display: contents;">
         <div class="card" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%); color: white; border: none;">
           <div style="display: flex; align-items: center; justify-content: space-between;">
             <div>
