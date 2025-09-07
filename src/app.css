@@ -367,22 +367,164 @@ body {
   background-clip: text;
 }
 
+/* Mobile Responsive Styles */
 @media (max-width: 768px) {
   .container {
     padding: 0 16px;
   }
   
   .card {
-    padding: 24px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  
+  .card-title {
+    font-size: 20px;
   }
   
   .tabs {
     overflow-x: auto;
+    padding: 2px;
+    gap: 2px;
   }
   
+  .tab {
+    padding: 10px 16px;
+    font-size: 13px;
+    min-width: max-content;
+  }
+  
+  .grid,
   .grid-2,
   .grid-3,
   .grid-4 {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  /* Header responsiveness */
+  .desktop-header {
+    display: none !important;
+  }
+  
+  .mobile-header {
+    display: block !important;
+  }
+  
+  /* Button adjustments */
+  .btn {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+  
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  
+  /* Table responsiveness */
+  .table {
+    font-size: 14px;
+  }
+  
+  .table th,
+  .table td {
+    padding: 12px 8px;
+  }
+  
+  .table th {
+    font-size: 12px;
+  }
+  
+  /* Form responsiveness */
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+  
+  /* Badge adjustments */
+  .badge {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+  
+  /* Info box adjustments */
+  .info-box {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 12px;
+  }
+  
+  .card {
+    padding: 16px;
+  }
+  
+  .card-title {
+    font-size: 18px;
+  }
+  
+  .card-subtitle {
+    font-size: 14px;
+  }
+  
+  .btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  
+  .table {
+    font-size: 13px;
+  }
+  
+  .table th,
+  .table td {
+    padding: 8px 6px;
+  }
+  
+  /* Stack table content vertically on very small screens */
+  .table thead {
+    display: none;
+  }
+  
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+  
+  .table tr {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+    padding: 12px;
+    background: var(--white);
+  }
+  
+  .table td {
+    border: none;
+    padding: 8px 0;
+    text-align: left;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  
+  .table td:last-child {
+    border-bottom: none;
+  }
+  
+  .table td:before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--gray-600);
+    display: inline-block;
+    width: 100px;
+    font-size: 12px;
   }
 }
