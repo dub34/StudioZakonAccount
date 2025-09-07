@@ -90,7 +90,7 @@ export function PoliceAppointments(props: PoliceAppointmentsProps) {
                   
                   return (
                     <tr style={isUpcoming ? "background: rgba(99, 102, 241, 0.02); border-left: 3px solid var(--primary);" : ""}>
-                      <td>
+                      <td data-label="Family Member">
                         <div style="display: flex; align-items: center; gap: 12px;">
                           <div style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 12px;">
                             {appointment.memberName.split(' ').map(n => n[0]).join('')}
@@ -98,7 +98,7 @@ export function PoliceAppointments(props: PoliceAppointmentsProps) {
                           <span style="font-weight: 500;">{appointment.memberName}</span>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Date & Time">
                         <div>
                           <p style="font-weight: 600; margin-bottom: 4px; color: var(--gray-900);">
                             {appointment.date}
@@ -108,10 +108,10 @@ export function PoliceAppointments(props: PoliceAppointmentsProps) {
                           </p>
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Police Station">
                         <span style="color: var(--gray-700);">{appointment.policeStation}</span>
                       </td>
-                      <td>
+                      <td data-label="Status">
                         <div style="display: flex; flex-direction: column; gap: 4px;">
                           <span class={`badge ${getStatusBadgeClass(appointment.status)}`}>
                             {appointment.status}

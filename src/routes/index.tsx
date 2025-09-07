@@ -75,44 +75,87 @@ export default function Home() {
   return (
     <ProtectedRoute>
       <div class="container">
-        <header style="display: flex; justify-content: space-between; align-items: center; padding: 24px 0; margin-bottom: 32px; border-bottom: 1px solid var(--gray-200);">
-          <div style="display: flex; align-items: center; gap: 16px;">
-            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                <path d="M9 12l2 2 4-4"></path>
-                <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
-                <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"></path>
-                <path d="M12 21c0-1-1-3-3-3s-3 2-3 3 1 3 3 3 3-2 3-3"></path>
-                <path d="M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3"></path>
-              </svg>
+        <header style="padding: 16px 0; margin-bottom: 24px; border-bottom: 1px solid var(--gray-200);">
+          {/* Desktop Header */}
+          <div style="display: flex; justify-content: space-between; align-items: center;" class="desktop-header">
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <path d="M9 12l2 2 4-4"></path>
+                  <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
+                  <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"></path>
+                  <path d="M12 21c0-1-1-3-3-3s-3 2-3 3 1 3 3 3 3-2 3-3"></path>
+                  <path d="M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3"></path>
+                </svg>
+              </div>
+              <div>
+                <h1 style="font-size: 24px; font-weight: 700; color: var(--gray-900); margin: 0; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                  YetiForce Cabinet
+                </h1>
+                <p style="color: var(--gray-500); font-size: 14px; margin: 0;">Personal Application Portal</p>
+              </div>
             </div>
-            <div>
-              <h1 style="font-size: 24px; font-weight: 700; color: var(--gray-900); margin: 0; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-                YetiForce Cabinet
-              </h1>
-              <p style="color: var(--gray-500); font-size: 14px; margin: 0;">Personal Application Portal</p>
+            <div style="display: flex; align-items: center; gap: 20px;">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: var(--gray-50); border-radius: var(--radius); border: 1px solid var(--gray-200);">
+                <div style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 14px;">
+                  {user()?.firstName?.charAt(0)}{user()?.lastName?.charAt(0)}
+                </div>
+                <div>
+                  <p style="font-weight: 600; color: var(--gray-900); margin: 0; font-size: 14px;">
+                    {user()?.firstName} {user()?.lastName}
+                  </p>
+                  <p style="color: var(--gray-500); margin: 0; font-size: 12px;">Main Applicant</p>
+                </div>
+              </div>
+              <button class="btn btn-error btn-sm" onClick={logout}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                  <polyline points="16,17 21,12 16,7"></polyline>
+                  <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Logout
+              </button>
             </div>
           </div>
-          <div style="display: flex; align-items: center; gap: 20px;">
-            <div style="display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: var(--gray-50); border-radius: var(--radius); border: 1px solid var(--gray-200);">
+
+          {/* Mobile Header */}
+          <div style="display: none;" class="mobile-header">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M9 12l2 2 4-4"></path>
+                    <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
+                    <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"></path>
+                    <path d="M12 21c0-1-1-3-3-3s-3 2-3 3 1 3 3 3 3-2 3-3"></path>
+                    <path d="M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h1 style="font-size: 18px; font-weight: 700; color: var(--gray-900); margin: 0; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    YetiForce
+                  </h1>
+                </div>
+              </div>
+              <button class="btn btn-error btn-sm" onClick={logout} style="padding: 8px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                  <polyline points="16,17 21,12 16,7"></polyline>
+                  <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--gray-50); border-radius: var(--radius); border: 1px solid var(--gray-200);">
               <div style="width: 32px; height: 32px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 14px;">
                 {user()?.firstName?.charAt(0)}{user()?.lastName?.charAt(0)}
               </div>
-              <div>
+              <div style="flex: 1;">
                 <p style="font-weight: 600; color: var(--gray-900); margin: 0; font-size: 14px;">
                   {user()?.firstName} {user()?.lastName}
                 </p>
                 <p style="color: var(--gray-500); margin: 0; font-size: 12px;">Main Applicant</p>
               </div>
             </div>
-            <button class="btn btn-error btn-sm" onClick={logout}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                <polyline points="16,17 21,12 16,7"></polyline>
-                <line x1="21" y1="12" x2="9" y2="12"></line>
-              </svg>
-              Logout
-            </button>
           </div>
         </header>
 

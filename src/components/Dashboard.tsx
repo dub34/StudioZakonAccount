@@ -48,7 +48,24 @@ export function Dashboard(props: DashboardProps) {
       </div>
 
       {/* Stats Grid */}
-      <div class="grid grid-4" style="margin-bottom: 32px;">
+      <div class="grid grid-2" style="margin-bottom: 32px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        <style>
+          {`
+            @media (max-width: 768px) {
+              .stats-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 12px !important;
+              }
+            }
+            @media (max-width: 480px) {
+              .stats-grid {
+                grid-template-columns: 1fr !important;
+                gap: 12px !important;
+              }
+            }
+          `}
+        </style>
+        <div class="stats-grid" style="display: contents;">
         <div class="card" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%); color: white; border: none;">
           <div style="display: flex; align-items: center; justify-content: space-between;">
             <div>
