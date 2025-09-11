@@ -1,6 +1,6 @@
 import type { AuthResponse, LoginRequest, User, FamilyMember, Document, PoliceAppointment, ApplicationStatus } from "../types";
 
-const API_BASE = "https://your-yetiforce-domain.com/webservice.php";
+const API_BASE = "https://studiozakoncrm.com/webservice.php";
 
 // Token management
 export const getAuthToken = (): string | null => {
@@ -21,10 +21,12 @@ export const removeAuthToken = () => {
 // API request helper
 async function apiRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = getAuthToken();
-  
+  const credentials = btoa(`custom_client_portal:Cerfgflkf_1`);
   const response = await fetch(`${API_BASE}/${endpoint}`, {
     headers: {
       'Content-Type': 'application/json',
+      'X-API-KEY': 'NT1pPbfVV9mXxDUQArAV5Pc8und4cnHE', //убрать
+      'Authorization': `Basic ${credentials}`,
       ...(token && { 'X-TOKEN': token }),
       ...options.headers,
     },
@@ -39,32 +41,40 @@ async function apiRequest<T>(endpoint: string, options: RequestInit = {}): Promi
 }
 
 // Authentication API
+
 export async function login(credentials: LoginRequest): Promise<AuthResponse> {
   // TODO: Replace with actual YetiForce API endpoint
-  // const response = await apiRequest<AuthResponse>('Users/Login', {
-  //   method: 'POST',
-  //   body: JSON.stringify(credentials),
-  // });
-  
-  // Mock implementation for development
-  await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
-  
-  if (credentials.userName === "demo" && credentials.password === "demo") {
+  const response = await apiRequest<AuthResponse>('?_container=WebserviceStandard&module=Users&action=Login', {
+    method: 'POST',
+    body: JSON.stringify(credentials),
+  });
+
+  if (response?.result) {
     return {
-      token: "mock_token_123",
-      user: {
-        id: "1",
-        username: "demo",
-        firstName: "John",
-        lastName: "Doe",
-        email: "john.doe@example.com",
-        phone: "+1234567890",
-        address: "123 Main St, City, Country"
-      },
-      "2faObligatory": false
-    };
+      token: response.result.token,
+      user: response?.result
+    }
   }
-  
+
+  // Mock implementation for development
+  // await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
+
+  // if (credentials.userName === "demo" && credentials.password === "demo") {
+  //   return {
+  //     token: "mock_token_123",
+  //     user: {
+  //       id: "1",
+  //       username: "demo",
+  //       firstName: "John",
+  //       lastName: "Doe",
+  //       email: "john.doe@example.com",
+  //       phone: "+1234567890",
+  //       address: "123 Main St, City, Country"
+  //     },
+  //     "2faObligatory": false
+  //   };
+  // }
+
   throw new Error("Invalid credentials");
 }
 
@@ -77,20 +87,7 @@ export async function logout(): Promise<void> {
 
 // User data API
 export async function getUserData(): Promise<User> {
-  // TODO: Replace with actual YetiForce API endpoint
-  // return apiRequest<User>('Users/me');
-  
-  // Mock implementation
-  await new Promise(resolve => setTimeout(resolve, 500));
-  return {
-    id: "1",
-    username: "demo",
-    firstName: "John",
-    lastName: "Doe",
-    email: "john.doe@example.com",
-    phone: "+1234567890",
-    address: "123 Main St, City, Country"
-  };
+  return apiRequest<User>('?_container=WebserviceStandard&module=Users&action=Login');
 }
 
 export async function getFamilyMembers(): Promise<FamilyMember[]> {

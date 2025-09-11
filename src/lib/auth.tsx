@@ -24,6 +24,7 @@ export function AuthProvider(props: ParentProps) {
   };
 
   onMount(async () => {
+    console.log('AuthProvider mounted');
     const token = getAuthToken();
     if (token) {
       try {

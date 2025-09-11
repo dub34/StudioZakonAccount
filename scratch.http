@@ -1,0 +1,64 @@
+POST https://studiozakoncrm.com/webservice.php?_container=WebserviceStandard&module=Users&action=Login
+Content-Type: application/json
+X-API-KEY: 
+Content-Type: application/json
+X-ENCRYPTED: 0
+Authorization: 
+
+{
+  "userName": "",
+  "password": "",
+  "code": "",
+  "params": {
+    "language": "en-EN"
+  }
+}
+
+###
+
+GET https://studiozakoncrm.com/webservice.php?_container=Token&module=Token&action=token&token=7becf7a97c5747008bc584c774ac5c9cc185980f1626cb1d513a04509ad56159
+Content-Type: application/json
+X-API-KEY: 
+Content-Type: application/json
+Authorization: 
+
+###
+
+GET https://studiozakoncrm.com/webservice.php?_container=WebserviceStandard&module=Users&action=Record&record=9
+Content-Type: application/json
+X-API-KEY: 
+Content-Type: application/json
+X-ENCRYPTED: 0
+Authorization: 
+X-TOKEN: 
+
+###
+
+https://studiozakoncrm.com/webservice.php?_container=WebserviceStandard&module=Contacts&action=Record&record=135
+Content-Type: application/json
+X-API-KEY: 
+Content-Type: application/json
+X-ENCRYPTED: 0
+Authorization: 
+X-TOKEN: 
+
+
+###
+
+https://studiozakoncrm.com/webservice.php?_container=WebserviceStandard&module=Contacts&action=RecordsList
+Content-Type: application/json
+X-API-KEY: 
+Content-Type: application/json
+X-ENCRYPTED: 0
+Authorization: 
+X-TOKEN:
+
+###
+
+https://studiozakoncrm.com/webservice.php?_container=WebserviceStandard&module=Contacts&action=RelatedModules
+Content-Type: application/json
+X-API-KEY: 
+Content-Type: application/json
+X-ENCRYPTED: 0
+Authorization: 
+X-TOKEN:

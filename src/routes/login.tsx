@@ -44,7 +44,7 @@ export default function Login() {
       }
 
       setAuthToken(response.token);
-      setUser(response.user);
+      setUser(response);
       navigate("/", { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
