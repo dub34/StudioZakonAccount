@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "vinxi build",
-    "dev": "vinxi dev --host 0.0.0.0 --port 5000",
+    "dev": "vinxi dev",
     "start": "vinxi start"
   },
   "dependencies": {
@@ -13,7 +13,8 @@
     "@solidjs/start": "^1.1.7",
     "@tanstack/solid-query": "^5.87.1",
     "solid-js": "^1.9.9",
-    "vinxi": "^0.5.5"
+    "vinxi": "^0.5.5",
+    "vite-plugin-mkcert": "^1.17.8"
   },
   "engines": {
     "node": ">=18"

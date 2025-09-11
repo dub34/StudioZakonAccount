@@ -21,11 +21,11 @@ export const removeAuthToken = () => {
 // API request helper
 async function apiRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = getAuthToken();
-  const credentials = btoa(`custom_client_portal:Cerfgflkf_1`);
+  const credentials = btoa(``);
   const response = await fetch(`${API_BASE}/${endpoint}`, {
     headers: {
       'Content-Type': 'application/json',
-      'X-API-KEY': 'NT1pPbfVV9mXxDUQArAV5Pc8und4cnHE', //убрать
+      'X-API-KEY': '', //убрать
       'Authorization': `Basic ${credentials}`,
       ...(token && { 'X-TOKEN': token }),
       ...options.headers,
@@ -81,7 +81,7 @@ export async function login(credentials: LoginRequest): Promise<AuthResponse> {
 export async function logout(): Promise<void> {
   // TODO: Call YetiForce logout endpoint
   // await apiRequest('Users/Logout', { method: 'POST' });
-  
+
   removeAuthToken();
 }
 
@@ -93,7 +93,7 @@ export async function getUserData(): Promise<User> {
 export async function getFamilyMembers(): Promise<FamilyMember[]> {
   // TODO: Replace with actual YetiForce API endpoint
   // return apiRequest<FamilyMember[]>('Contacts/family');
-  
+
   // Mock implementation
   await new Promise(resolve => setTimeout(resolve, 500));
   return [
@@ -121,7 +121,7 @@ export async function getFamilyMembers(): Promise<FamilyMember[]> {
 export async function getDocuments(): Promise<Document[]> {
   // TODO: Replace with actual YetiForce API endpoint
   // return apiRequest<Document[]>('Documents');
-  
+
   // Mock implementation
   await new Promise(resolve => setTimeout(resolve, 500));
   return [
@@ -145,7 +145,7 @@ export async function getDocuments(): Promise<Document[]> {
 export async function getPoliceAppointments(): Promise<PoliceAppointment[]> {
   // TODO: Replace with actual YetiForce API endpoint
   // return apiRequest<PoliceAppointment[]>('Appointments/police');
-  
+
   // Mock implementation
   await new Promise(resolve => setTimeout(resolve, 500));
   return [
@@ -171,7 +171,7 @@ export async function getPoliceAppointments(): Promise<PoliceAppointment[]> {
 export async function getApplicationStatuses(): Promise<ApplicationStatus[]> {
   // TODO: Replace with actual YetiForce API endpoint
   // return apiRequest<ApplicationStatus[]>('Applications/status');
-  
+
   // Mock implementation
   await new Promise(resolve => setTimeout(resolve, 500));
   return [
